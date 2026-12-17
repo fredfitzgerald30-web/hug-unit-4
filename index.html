@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Political Patterns Lab</title>
+<meta name="claude:search" content="An active-recall study app for AP Human Geography Unit 4, Political Patterns and Processes. Practice with multiple choice, typed vocab cards, classify-the-scenario drills, name-the-example questions and FRQ-style explain prompts on states, nations, boundaries, the Law of the Sea, gerrymandering, federal and unitary governments, devolution and supranationalism. Clean flashcard-style interface with a study sheet and session score.">
+<style>
+:root{
+  --bg:#EDF2F1; --surface:#FFFFFF; --sunk:#F4F7F6; --ink:#13201F; --muted:#56625F; --line:#D2DCDA;
+  --accent:#0E6B66; --accent-soft:#DCEFEC; --accent-ink:#FFFFFF; --warm:#A8650A; --warm-soft:#F6EAD6;
+  --good:#22713A; --good-soft:#E1F1E5; --bad:#B42318; --bad-soft:#FBE4E1; --p:#6B4FC9; --g:#D99A0B;
+  --display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue","Segoe UI",Roboto,sans-serif;
+  --body:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1514; --surface:#16201F; --sunk:#111A19; --ink:#E3ECEA; --muted:#97A6A3; --line:#29403D;
+  --accent:#5CC9BF; --accent-soft:#123532; --accent-ink:#06201E; --warm:#E3B54B; --warm-soft:#3A2F14;
+  --good:#63C27A; --good-soft:#163222; --bad:#F2776C; --bad-soft:#3D1C1A; --p:#A895F2; --g:#F0C04A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1514; --surface:#16201F; --sunk:#111A19; --ink:#E3ECEA; --muted:#97A6A3; --line:#29403D;
+  --accent:#5CC9BF; --accent-soft:#123532; --accent-ink:#06201E; --warm:#E3B54B; --warm-soft:#3A2F14;
+  --good:#63C27A; --good-soft:#163222; --bad:#F2776C; --bad-soft:#3D1C1A; --p:#A895F2; --g:#F0C04A; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.wrap{max-width:780px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header.top{padding-block:28px 18px}
+.head{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+.brand{display:flex;gap:14px;align-items:center;min-width:0}
+.brand svg{flex:none;width:50px;height:50px}
+.eyebrow{margin:0;font-size:13px;color:var(--muted);font-weight:600}
+h1{margin:2px 0 0;font-family:var(--display);font-weight:800;letter-spacing:-.025em;font-size:clamp(28px,6vw,38px);line-height:1.05}
+.tally{font-size:13px;color:var(--muted);text-align:right}
+.tally b{display:block;font-size:26px;color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+nav.tabs{display:flex;gap:4px;padding:4px;background:var(--sunk);border:1px solid var(--line);border-radius:12px;overflow-x:auto}
+nav.tabs button{flex:1 0 auto;border:0;background:transparent;color:var(--muted);font:600 15px var(--body);padding:10px 14px;border-radius:9px;cursor:pointer;white-space:nowrap}
+nav.tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+</style>
+<header class="top">
+  <div class="wrap head">
+    <div class="brand">
+      <svg viewBox="0 0 50 50" aria-hidden="true">
+        <path d="M6 10 L24 6 L27 22 L10 26 Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M27 22 L24 6 L44 9 L42 28 Z" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M10 26 L27 22 L42 28 L38 44 L12 42 Z" fill="var(--surface)" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M27 22 L29 43" stroke="var(--accent)" stroke-width="2" stroke-dasharray="3 3"/>
+        <circle cx="20" cy="34" r="3" fill="var(--warm)"/>
+      </svg>
+      <div>
+        <p class="eyebrow">AP Human Geography · Unit 4</p>
+        <h1>Political Patterns Lab</h1>
+      </div>
+    </div>
+    <div class="tally"><b id="tally">0 / 0</b>correct this session</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="tabs" role="tablist" aria-label="Study modes">
+    <button role="tab" id="tab-mc" data-tab="mc" aria-selected="true">Multiple choice</button>
+    <button role="tab" id="tab-vocab" data-tab="vocab" aria-selected="false">Vocab</button>
+    <button role="tab" id="tab-cls" data-tab="cls" aria-selected="false">Classify it</button>
+    <button role="tab" id="tab-nm" data-tab="nm" aria-selected="false">Name the example</button>
+    <button role="tab" id="tab-exp" data-tab="exp" aria-selected="false">Explain it</button>
+  </nav>
+</div>
+
+<style>
+main{padding-block:16px 48px;display:grid;gap:14px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:600 14px var(--body);padding:6px 12px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px clamp(16px,4vw,28px);display:grid;gap:14px;min-width:0}
+.label{font-size:13px;font-weight:700;color:var(--accent);margin:0}
+.prompt{margin:0;font-size:clamp(19px,3.4vw,23px);line-height:1.4;font-weight:600;text-wrap:pretty}
+.prompt.term{font-family:var(--display);font-weight:800;letter-spacing:-.02em;font-size:clamp(28px,5.5vw,36px)}
+input[type=text],textarea{width:100%;font:inherit;font-size:17px;color:var(--ink);background:var(--sunk);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{min-height:150px;resize:vertical;line-height:1.45}
+input:focus,textarea:focus{outline:none;border-color:var(--accent)}
+input.ok{border-color:var(--good);background:var(--good-soft)} input.no{border-color:var(--bad);background:var(--bad-soft)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:600 15px var(--body);padding:10px 16px;border-radius:10px;cursor:pointer;min-height:44px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.good{border-color:var(--good);color:var(--good)} .btn.bad{border-color:var(--bad);color:var(--bad)}
+.btn.ghost{border-color:transparent;color:var(--muted);padding-inline:8px}
+button:focus-visible,.chip:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
+.kbd{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.tip{font-size:15px;color:var(--muted);margin:0}
+.big{font-family:var(--display);font-weight:800;letter-spacing:-.03em;font-size:54px;line-height:1;margin:0}
+.missed{display:flex;flex-wrap:wrap;gap:6px}
+.missed span{background:var(--bad-soft);color:var(--bad);border-radius:6px;padding:3px 9px;font-size:14px;font-weight:600}
+.mc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (max-width:480px){.mc{grid-template-columns:minmax(0,1fr)}}
+.opt{display:flex;gap:10px;align-items:center;text-align:left;border:1.5px solid var(--line);background:var(--sunk);color:var(--ink);font:600 15px var(--body);padding:11px 13px;border-radius:10px;cursor:pointer;min-width:0;min-height:44px}
+.opt span:last-child{min-width:0;overflow-wrap:anywhere}
+.opt:hover:not([disabled]){border-color:var(--accent);background:var(--accent-soft)}
+.opt .k{flex:none;width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font:600 12px var(--mono);color:var(--muted);border:1px solid var(--line);background:var(--surface)}
+.opt.ok{border-color:var(--good);background:var(--good-soft)} .opt.no{border-color:var(--bad);background:var(--bad-soft)} .opt.dim{opacity:.55}
+.opt[disabled]{cursor:default}
+.fb{border-radius:10px;padding:12px 14px;display:grid;gap:5px}
+.fb.ok{background:var(--good-soft)} .fb.no{background:var(--bad-soft)} .fb.info{background:var(--accent-soft)}
+.fb strong{font-size:15px}
+.fb.ok strong{color:var(--good)} .fb.no strong{color:var(--bad)} .fb.info strong{color:var(--accent)}
+.fb p{margin:0}
+.answer{font-family:var(--display);font-weight:800;font-size:21px;letter-spacing:-.01em}
+ul.check{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+ul.check label{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border:1px solid var(--line);border-radius:9px;cursor:pointer;background:var(--sunk)}
+ul.check input{margin-top:4px;accent-color:var(--accent);width:17px;height:17px;flex:none}
+ul.check label.on{border-color:var(--good);background:var(--good-soft)}
+.auto{font-size:12px;font-weight:700;color:var(--good);margin-left:auto;white-space:nowrap;padding-left:8px}
+details.sheet{background:var(--surface);border:1px solid var(--line);border-radius:14px}
+details.sheet summary{cursor:pointer;padding:14px 18px;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}
+details.sheet summary::-webkit-details-marker{display:none}
+details.sheet summary::after{content:"Show";font-size:13px;color:var(--accent)}
+details.sheet[open] summary::after{content:"Hide"}
+.sheet-body{border-top:1px solid var(--line);padding:4px clamp(14px,3vw,22px) 12px}
+.sheet-body h4{margin:18px 0 4px;font-size:15px;color:var(--accent)}
+.def{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:4px 14px;padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+@media (max-width:480px){.def{grid-template-columns:minmax(0,1fr)}}
+.box{border-radius:10px;padding:12px 14px;font-size:15px;margin-top:10px}
+.box ul{margin:6px 0 0;padding-left:20px}.box li{margin-bottom:4px}
+.fig{margin:8px 0 4px}.fig svg{width:100%;height:auto;display:block}
+.sea{display:grid;gap:10px}.zr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px;align-items:center;font-size:15px}.zb{height:14px;background:var(--sunk);border-radius:7px;overflow:hidden}.zb span{display:block;height:100%}.zn{color:var(--accent);font-weight:700}.zw{color:var(--muted);font-size:14px}
+.plans{display:grid;gap:10px;margin-top:6px}
+.plan{display:grid;gap:4px}
+.plan .ds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.plan .d{border:2px solid var(--line);border-radius:8px;padding:6px 4px;display:flex;flex-wrap:wrap;justify-content:center;gap:3px}
+.plan .d.P{border-color:var(--p)} .plan .d.G{border-color:var(--g)}
+.dot{width:12px;height:12px;border-radius:50%}
+.dot.P{background:var(--p)} .dot.G{background:var(--g)}
+.plan p{margin:0;font-size:14px}
+@media (prefers-reduced-motion:no-preference){.fb{animation:pop .18s ease-out}@keyframes pop{from{transform:translateY(3px);opacity:.4}to{transform:none;opacity:1}}}
+</style>
+<main class="wrap">
+  <details class="sheet"><summary>Study sheet</summary><div class="sheet-body" id="sheet-body"></div></details>
+  <section id="pane-mc" role="tabpanel" aria-labelledby="tab-mc"><div class="bar"><div class="chips" id="mc-filter"></div><span class="count" id="mc-count"></span></div><div id="mc-card"></div></section>
+  <section id="pane-vocab" role="tabpanel" aria-labelledby="tab-vocab" hidden><div class="bar"><div class="chips" id="vocab-filter"></div><div class="chips" id="vocab-dir"></div></div><div id="vocab-card"></div></section>
+  <section id="pane-cls" role="tabpanel" aria-labelledby="tab-cls" hidden><div class="bar"><div class="chips" id="cls-filter"></div><span class="count" id="cls-count"></span></div><div id="cls-card"></div></section>
+  <section id="pane-nm" role="tabpanel" aria-labelledby="tab-nm" hidden><div class="bar"><div class="chips" id="nm-filter"></div><span class="count" id="nm-count"></span></div><div id="nm-card"></div></section>
+  <section id="pane-exp" role="tabpanel" aria-labelledby="tab-exp" hidden><div class="bar"><div class="chips" id="exp-chips"></div></div><div id="exp-card"></div></section>
+</main>
+
+<script>
+{
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const store={get(k,d){try{const v=localStorage.getItem('u4:'+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem('u4:'+k,JSON.stringify(v));}catch(e){}}};
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim().replace(/^(the|a|an) /,'');
+function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c;}return p[n];}
+function matches(input,aliases){const n=norm(input);if(!n)return false;return aliases.some(a=>{const b=norm(a);if(n===b)return true;const tol=b.length>=10?2:(b.length>=5?1:0);return lev(n,b)<=tol;});}
+let tally={right:0,total:0};
+function score(ok){tally.total++;if(ok)tally.right++;$('#tally').textContent=tally.right+' / '+tally.total;}
+const missMap=()=>store.get('miss',{});
+function bump(k,d){const m=missMap();m[k]=Math.max(0,(m[k]||0)+d);store.set('miss',m);}
+function filterChips(id,opts,key,onChange){let cur=store.get(key,Object.keys(opts)[0]);if(!opts[cur])cur=Object.keys(opts)[0];
+  const draw=()=>{$('#'+id).innerHTML=Object.entries(opts).map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="${cur===k}">${l}</button>`).join('');
+    document.querySelectorAll('#'+id+' .chip').forEach(c=>c.onclick=()=>{cur=c.dataset.k;store.set(key,cur);draw();onChange();});};
+  draw();return()=>cur;}
+
+/* ---------- vocabulary ----------
+   groups: st = states & sovereignty (4.1), pp = political processes & power (4.2–4.3),
+   bd = boundaries & the sea (4.4–4.5), gv = internal boundaries & government (4.6–4.7),
+   dv = devolution, sovereignty challenges & forces (4.8–4.10) */
+const TERMS=[
+ ["Sovereignty","A state’s complete control over its own territory and affairs, without outside interference.",["sovereign"],"st"],
+ ["Nation","A group of people who share a culture (language, religion, ethnicity, history) and often want to govern themselves.",["nations"],"st"],
+ ["State","A politically organized territory with a defined boundary, a permanent population, sovereignty, and recognition by other states. Same thing as a country.",["country","states"],"st"],
+ ["Nation-state","A state where most people share one national identity, like Japan or Iceland.",["nation state","nationstate"],"st"],
+ ["Multinational state","A state that contains two or more nations, like Canada, Belgium, Nigeria, or the United Kingdom.",["multi national state","multinational"],"st"],
+ ["Multistate nation","A nation whose people live across two or more states, like Koreans in North and South Korea or Hungarians in Hungary and Romania.",["multi state nation","multistate"],"st"],
+ ["Stateless nation","A nation that has no state of its own, like the Kurds, Basques, or Catalans.",["stateless"],"st"],
+ ["Autonomous region","An area inside a state with a high degree of self-rule, while the state keeps sovereignty, like Åland (Finland) or Greenland (Denmark).",["autonomous"],"st"],
+ ["Semi-autonomous region","An area with some self-government but less independence than an autonomous region, like Native American reservations.",["semiautonomous region","semi autonomous","semi-autonomous"],"st"],
+ ["Self-determination","The right of a nation to choose its own government and rule itself.",["self determination"],"st"],
+ ["Political geography","The study of how political power is organized across space: states, boundaries, and governments.",[],"st"],
+ ["Nationalism","Strong loyalty to one’s nation or country. Loyalty to the whole country unites (centripetal); a nation inside a state wanting its own can divide.",["nationalist"],"pp"],
+ ["Imperialism","A state extending its power over other territories through conquest, economic control, or cultural dominance.",["imperial"],"pp"],
+ ["Colonialism","A type of imperialism where a state takes over a territory, sends settlers, and rules it directly.",["colonization","colonisation"],"pp"],
+ ["Berlin Conference","The 1884–85 meeting where European powers divided Africa into colonies, drawing borders that ignored where ethnic groups lived.",["berlin conference 1884"],"pp"],
+ ["Decolonization","When colonies gain independence, like most of Africa and Asia after World War II.",["decolonisation"],"pp"],
+ ["Independence movement","An organized push by a colony or group to break free from outside rule. Newer communication technology helped them spread.",["independence movements"],"pp"],
+ ["Neocolonialism","When powerful countries control weaker ones (often former colonies) through money, debt, trade, or companies instead of direct rule.",["neo colonialism"],"pp"],
+ ["Genocide","The deliberate killing of a large group of people because of their nationality, ethnicity, race, or religion, like the Holocaust or the 1994 Rwandan genocide.",[],"pp"],
+ ["Ethnic cleansing","Forcibly removing an ethnic or religious group from an area through violence, deportation, or terror, like in the breakup of Yugoslavia.",[],"pp"],
+ ["Cold War","The rivalry between the U.S. and the Soviet Union (about 1946–1991), fought through proxy wars instead of direct war.",[],"pp"],
+ ["Proxy war","A war where two powers back opposing sides instead of fighting each other directly, like the Korean and Vietnam Wars.",["proxy wars"],"pp"],
+ ["Satellite state","A country that is officially independent but controlled by a stronger one, like Eastern Europe under the Soviet Union.",["satellite states","puppet state"],"pp"],
+ ["Shatterbelt","A region caught between stronger outside powers and divided inside, so it is unstable and often in conflict, like Eastern Europe.",["shatter belt"],"pp"],
+ ["Territoriality","People’s connection to their land and their effort to control and defend it.",[],"pp"],
+ ["Geopolitics","The study of how geography affects politics and relations between states, including trade, resources, and the environment.",["geopolitical"],"pp"],
+ ["Choke point","A narrow route that lots of trade must pass through, like the Strait of Hormuz or the Panama Canal.",["chokepoint","choke points"],"pp"],
+ ["Annexation","When a state formally adds territory to itself, like Russia annexing Crimea in 2014 (most countries don’t recognize it).",["annex","annexing"],"pp"],
+ ["Velvet divorce","The peaceful 1993 split of Czechoslovakia into the Czech Republic and Slovakia.",["velvet divorce czechoslovakia"],"pp"],
+ ["Boundary","An invisible line marking the edge of a state’s territory and sovereignty.",["border","boundaries"],"bd"],
+ ["Physical boundary","A boundary that follows a natural feature like a river, mountain range, or lake, such as the Rio Grande or the Pyrenees.",["natural boundary","physical consequent boundary","physical"],"bd"],
+ ["Cultural boundary","A boundary that follows cultural differences like language, religion, or ethnicity.",["cultural"],"bd"],
+ ["Antecedent boundary","A boundary drawn before many people settled the area, like much of the U.S.–Canada border.",["antecedent"],"bd"],
+ ["Subsequent boundary","A boundary drawn after people settled the area and the cultural landscape developed.",["subsequent"],"bd"],
+ ["Consequent boundary","A subsequent boundary drawn to separate cultural groups (language, religion, ethnicity), like India and Pakistan. Also called an ethnographic boundary.",["consequent","ethnographic boundary","cultural consequent boundary"],"bd"],
+ ["Superimposed boundary","A boundary forced on an area by an outside power that ignores the people living there, like Africa after the Berlin Conference.",["superimposed"],"bd"],
+ ["Geometric boundary","A straight-line boundary, often along latitude or longitude, like the 49th parallel or Colorado’s borders.",["geometric"],"bd"],
+ ["Relic boundary","A former boundary that no longer works politically but can still be seen, like the Berlin Wall or the Great Wall of China.",["relic"],"bd"],
+ ["Defined boundary","A boundary set out in a legal document like a treaty.",["defined"],"bd"],
+ ["Delimited boundary","A boundary drawn on a map by cartographers.",["delimited"],"bd"],
+ ["Demarcated boundary","A boundary marked on the ground with physical objects like fences, walls, posts, or signs.",["demarcated"],"bd"],
+ ["Administered boundary","A boundary that is maintained and managed, deciding how it works and what crosses it.",["administered"],"bd"],
+ ["Open boundary","An unguarded boundary that is easy to cross, like borders between EU (Schengen) countries.",["open border"],"bd"],
+ ["Controlled boundary","A boundary with security checkpoints that limit who and what crosses.",["controlled border"],"bd"],
+ ["Militarized boundary","A heavily guarded boundary that is very hard to cross, like the Korean DMZ or the old Berlin Wall.",["militarized border","fortified boundary"],"bd"],
+ ["Definitional dispute","A boundary dispute over how to interpret the legal document (treaty) that describes the boundary.",["definitional boundary dispute","definitional"],"bd"],
+ ["Locational dispute","A dispute over where a boundary should be, usually because both sides claim the land. Also called a territorial dispute.",["locational boundary dispute","territorial dispute","locational"],"bd"],
+ ["Operational dispute","A dispute over how a boundary should work, like how to handle migration, trade, or smuggling. Also called a functional dispute.",["operational boundary dispute","functional dispute","operational"],"bd"],
+ ["Allocational dispute","A dispute over natural resources that a boundary splits, like oil, water, or fish. Also called a resource dispute.",["allocational boundary dispute","resource dispute","allocational"],"bd"],
+ ["Irredentism","A movement to reclaim territory where people of the same culture live but which belongs to another state.",["irredentist"],"bd"],
+ ["Landlocked state","A state with no coastline, like Bolivia, Switzerland, or Mongolia. It depends on neighbors for sea trade.",["landlocked","landlocked country"],"bd"],
+ ["Enclave","A territory completely surrounded by another state, like Lesotho, San Marino, or Vatican City.",["political enclave","enclaves"],"bd"],
+ ["Exclave","A piece of a state cut off from the main part by another state’s territory, like Alaska or Kaliningrad (Russia).",["exclaves"],"bd"],
+ ["UNCLOS","The UN Convention on the Law of the Sea, which sets how far into the ocean a country’s control reaches.",["law of the sea","un convention on the law of the sea"],"bd"],
+ ["Territorial sea","Up to 12 nautical miles from the coast. The state has full sovereignty, like on land.",["territorial waters"],"bd"],
+ ["Contiguous zone","Up to 24 nautical miles from the coast. The state can enforce customs, immigration, sanitation, and pollution laws.",["contiguous"],"bd"],
+ ["Exclusive economic zone","Up to 200 nautical miles from the coast. Only that state can fish, drill, and mine there.",["eez","exclusive economic zone eez"],"bd"],
+ ["High seas","Ocean beyond 200 nautical miles. Open to all states; no one owns it.",["international waters"],"bd"],
+ ["Median-line principle","When two countries’ sea zones overlap, the boundary is drawn halfway between their coasts.",["median line","median line principle"],"bd"],
+ ["Internal boundaries","Boundaries that divide a country into smaller units, like U.S. states, counties, and voting districts.",["internal boundary"],"gv"],
+ ["Electoral geography","Using spatial thinking to study how voting districts and elections are organized.",[],"gv"],
+ ["Voting district","An area whose voters elect one representative.",["voting districts","electoral district","district"],"gv"],
+ ["Electorate","All the people eligible to vote.",[],"gv"],
+ ["Census","An official count of the population. The U.S. takes one every 10 years.",[],"gv"],
+ ["Reapportionment","Re-dividing the 435 U.S. House seats among the states after each census, based on population.",["reapportion"],"gv"],
+ ["Redistricting","Redrawing voting district boundaries so each district has about the same number of people.",["redistrict"],"gv"],
+ ["Gerrymandering","Redrawing district boundaries to give one party or group an advantage.",["gerrymander"],"gv"],
+ ["Cracking","Gerrymandering that spreads a group’s voters across many districts so they are a minority in each.",["crack"],"gv"],
+ ["Packing","Gerrymandering that crams a group’s voters into a few districts so they can’t affect the others.",["pack"],"gv"],
+ ["Stacking","Gerrymandering that combines a minority area with a bigger majority area to outvote it.",["stack"],"gv"],
+ ["Hijacking","Redrawing two districts so two incumbents of the same party have to run against each other.",["hijack"],"gv"],
+ ["Kidnapping","Redrawing so a representative’s home or base of support ends up in a district where they lack support.",["kidnap"],"gv"],
+ ["Majority-minority district","A district where a racial or ethnic minority group makes up the majority of voters.",["majority minority district"],"gv"],
+ ["Voting Rights Act","The 1965 U.S. law that banned racial discrimination in voting.",["voting rights act of 1965","vra"],"gv"],
+ ["Shaw v. Reno","The 1993 Supreme Court case ruling that districts drawn mainly based on race can be challenged as unconstitutional.",["shaw v reno","shaw vs reno"],"gv"],
+ ["Unitary state","A state where most power is in the central (national) government, like France, Japan, or China.",["unitary","unitary government"],"gv"],
+ ["Federal state","A state where power is shared between the national government and states or provinces, like the U.S., Germany, or India.",["federal","federal government","federalism"],"gv"],
+ ["Devolution","Moving power from the central government to regional governments, often to keep a country together.",["devolve"],"dv"],
+ ["Centrifugal forces","Forces that divide a country, like ethnic conflict, poor transportation, unequal wealth, or discrimination.",["centrifugal","centrifugal force"],"dv"],
+ ["Centripetal forces","Forces that unite a country, like nationalism, good infrastructure, a national holiday, or a shared religion.",["centripetal","centripetal force"],"dv"],
+ ["Regionalism","Loyalty to one region more than to the whole country, like many people in Quebec. A centrifugal force.",["regional"],"dv"],
+ ["Ethnonationalism","Strong loyalty to one’s ethnic group (nation) over the state, often pushing for its own state, like the Kurds. A centrifugal force.",["ethnic nationalism","ethno nationalism"],"dv"],
+ ["Subnationalism","Loyalty to a group within a state (an ethnicity or region) that is stronger than loyalty to the state, like Quebec.",["sub nationalism"],"dv"],
+ ["Ethnic separatism","When an ethnic group inside a state pushes for its own independence, often because of how it is treated.",["separatism","separatist"],"dv"],
+ ["Terrorism","Organized violence against governments and civilians that uses fear to reach political goals, like the 9/11 attacks by al-Qaeda.",["terrorist"],"dv"],
+ ["Balkanization","When a state breaks into smaller, often hostile states along ethnic lines, like Yugoslavia.",["balkanize","balkanisation"],"dv"],
+ ["Failed state","A state whose government has lost control and can’t provide basic services or security, like Somalia.",["failed states"],"dv"],
+ ["Uneven development","When some regions of a country are much richer than others, which can create tension and push for devolution.",[],"dv"],
+ ["Supranationalism","Three or more countries joining an organization for shared benefits (trade, defense, peace), giving up some sovereignty.",["supranational","supranational organization"],"dv"],
+ ["Globalization","The growing connection of the world’s markets, states, communication, and trade.",["globalisation"],"dv"],
+ ["Transnational corporation","A company that does business in many countries around the world.",["multinational corporation","tnc","mnc"],"dv"],
+ ["Democratization","A shift from rule by one person or group to more representative government.",["democratisation"],"dv"],
+].map(([t,d,a,g])=>({t,d,a:[t,...a],g}));
+const byT=Object.fromEntries(TERMS.map(x=>[x.t,x]));
+
+const ORGS=[
+ ["United Nations (UN)","Nearly every country; peace, security, and human rights","1945"],
+ ["NATO","U.S., Canada, and most of Europe; mutual defense (an attack on one is an attack on all)","1949"],
+ ["European Union (EU)","Most European countries; joins members economically and politically (shared market, many use the euro)","1993"],
+ ["USMCA","U.S., Mexico, Canada; free trade among members (replaced NAFTA)","2020"],
+ ["ASEAN","Association of Southeast Asian Nations; economic growth and cooperation","1967"],
+ ["African Union (AU)","Every African country; peace, stability, and development","2002"],
+ ["Arctic Council","Canada, Russia, U.S., and five Nordic countries; cooperation on Arctic issues like melting ice, shipping routes, and resources","1996"],
+];
+
+/* ---------- classify scenarios ---------- */
+const CLS={
+ st:{name:"Type of state or nation",opts:["Nation-state","Multinational state","Multistate nation","Stateless nation","Autonomous region"],items:[
+  ["Japan, where about 97% of people are ethnically Japanese","Nation-state","Most people share one national identity."],
+  ["Iceland, where most people are Icelandic","Nation-state","One nation, one state."],
+  ["Canada, home to English Canadians, French Québécois, and First Nations","Multinational state","Several nations live inside one state."],
+  ["Belgium, split between Dutch-speaking Flemish and French-speaking Walloons","Multinational state","Two main nations share one state."],
+  ["Nigeria, with hundreds of ethnic groups","Multinational state","Many nations inside one state."],
+  ["The Kurds, who live across Turkey, Iraq, Iran, and Syria but have no country","Stateless nation","A nation with no state of its own."],
+  ["The Basques of Spain and France, who have no independent country","Stateless nation","A nation with no state of its own."],
+  ["Koreans living in both North Korea and South Korea","Multistate nation","One nation spread across two states."],
+  ["Hungarians living in Hungary and in Romania","Multistate nation","One nation across more than one state."],
+  ["Åland, Swedish-speaking islands that govern themselves but belong to Finland","Autonomous region","High self-rule, but Finland keeps sovereignty."],
+  ["Greenland, which runs most of its own affairs but is part of the Kingdom of Denmark","Autonomous region","High self-rule inside another state."],
+ ]},
+ bt:{name:"Boundary type",opts:["Antecedent","Consequent","Superimposed","Geometric","Relic","Physical"],items:[
+  ["Borders in Africa drawn by Europeans at the Berlin Conference","Superimposed","An outside power forced them on the people living there."],
+  ["Borders in the Middle East drawn by Britain and France after World War I","Superimposed","Outside powers drew them, ignoring local groups."],
+  ["The India–Pakistan border, drawn in 1947 to separate mostly Hindu and mostly Muslim areas","Consequent","Drawn to separate cultural (religious) groups."],
+  ["The border between the Czech Republic and Slovakia, which follows where each group lives","Consequent","Drawn along cultural lines."],
+  ["Pieces of the Berlin Wall still standing in Germany","Relic","No longer a political boundary but still visible."],
+  ["The Great Wall of China","Relic","An old boundary that no longer functions but is still on the landscape."],
+  ["Colorado’s perfectly straight borders","Geometric","Straight lines along latitude and longitude."],
+  ["The Rio Grande between Texas and Mexico","Physical","It follows a river."],
+  ["The Pyrenees Mountains between France and Spain","Physical","It follows a mountain range."],
+  ["The Malaysia–Indonesia border on Borneo, drawn through jungle before many people lived there","Antecedent","Drawn before the area was heavily settled."],
+  ["A border drawn across an empty desert before anyone settled there","Antecedent","Drawn before settlement."],
+ ]},
+ bf:{name:"Boundary stage",opts:["Defined","Delimited","Demarcated","Administered"],items:[
+  ["Two countries sign a treaty that describes exactly where their border runs","Defined","Set out in a legal document."],
+  ["Cartographers draw the treaty’s border onto official maps","Delimited","Drawn on a map."],
+  ["Workers put up fences and border posts along the line","Demarcated","Marked on the ground with physical objects."],
+  ["Border agents decide which goods and people can cross","Administered","Managing how the boundary works."],
+  ["Concrete markers are placed every few kilometers along a border","Demarcated","Physical objects on the ground."],
+  ["A peace agreement lists the rivers and mountain ridges the border will follow","Defined","Written into a legal document."],
+ ]},
+ bdis:{name:"Boundary dispute",opts:["Definitional","Locational","Operational","Allocational"],items:[
+  ["A treaty says the border is “the river,” and the two sides argue about whether that means the middle or the bank","Definitional","They disagree about how to read the legal document."],
+  ["India and Pakistan both claim Kashmir","Locational","Both claim the same land (a territorial dispute)."],
+  ["Argentina and the UK both claim the Falkland Islands","Locational","A disagreement over who owns the territory."],
+  ["Two neighbors disagree about how to handle migrants and smuggling at their border","Operational","It’s about how the border should function."],
+  ["Countries argue over drug trafficking and checkpoint rules on their shared border","Operational","How the boundary works."],
+  ["Iraq accused Kuwait of drilling sideways into an oil field under their border","Allocational","A fight over a resource the boundary splits."],
+  ["Countries fight over oil, gas, and fish in overlapping sea zones","Allocational","Resources split by a boundary."],
+  ["Egypt and Ethiopia disagree over a dam that changes how much Nile water flows downstream","Allocational","A shared water resource."],
+ ]},
+ bfn:{name:"Boundary function",opts:["Open","Controlled","Militarized"],items:[
+  ["You drive from France into Germany without stopping at all","Open","Schengen borders are unguarded and easy to cross."],
+  ["The Korean DMZ, with soldiers, mines, and fences on both sides","Militarized","Heavily guarded and very hard to cross."],
+  ["You show your passport at a checkpoint to cross from the U.S. into Canada","Controlled","Security checkpoints limit crossing."],
+  ["The Berlin Wall during the Cold War","Militarized","Guarded with soldiers and walls."],
+  ["Travel between U.S. states","Open","No checkpoints between states."],
+ ]},
+ sea:{name:"Law of the Sea zone",opts:["Territorial sea","Contiguous zone","Exclusive economic zone","High seas"],items:[
+  ["A ship is 8 nautical miles off the coast. The country’s laws apply just like on land.","Territorial sea","0–12 nm: full sovereignty."],
+  ["The coast guard stops a smuggling boat 20 nautical miles out to enforce customs law.","Contiguous zone","12–24 nm: customs, immigration, sanitation, pollution."],
+  ["A country has the only right to drill for oil 150 nautical miles offshore.","Exclusive economic zone","Up to 200 nm: exclusive fishing, drilling, mining."],
+  ["Fishing boats from any country fish 350 nautical miles from shore.","High seas","Beyond 200 nm: open to everyone."],
+  ["A country stops a ship 22 nautical miles out because it is dumping pollution.","Contiguous zone","12–24 nm: pollution and sanitation laws."],
+  ["Foreign boats can’t fish 100 nautical miles off Brazil without permission.","Exclusive economic zone","Up to 200 nm: exclusive economic rights."],
+ ]},
+ ger:{name:"Gerrymandering technique",opts:["Cracking","Packing","Stacking","Hijacking","Kidnapping"],items:[
+  ["A city’s voters for Party A are split among five districts so they are outnumbered in all of them","Cracking","Spreading a group thin so they can’t win anywhere."],
+  ["All of Party B’s voters are squeezed into one district that it wins by 90%","Packing","Cramming a group into one district so it can’t affect others."],
+  ["A minority neighborhood is combined with a much larger majority area that outvotes it","Stacking","Diluting a minority with a bigger majority population."],
+  ["Lines are redrawn so two Party A representatives must run against each other","Hijacking","Two incumbents of the same party forced into one district."],
+  ["A representative’s home is moved into a district where they have little support","Kidnapping","Moving a rep’s base into unfriendly territory."],
+  ["A group’s voters are divided among several districts, so they are 30% of each","Cracking","Split so they are never a majority."],
+ ]},
+ gov:{name:"Unitary or federal",opts:["Unitary state","Federal state"],items:[
+  ["United States","Federal state","Power is shared between the national government and the 50 states."],
+  ["Germany","Federal state","Power is shared with its 16 states."],
+  ["India","Federal state","Large and diverse, with powerful states."],
+  ["Brazil","Federal state","A large country with powerful states."],
+  ["Belgium","Federal state","An exception: small, but federal to give its language groups their own power."],
+  ["France","Unitary state","Power is concentrated in Paris."],
+  ["Japan","Unitary state","Mostly one culture; power is in the national government."],
+  ["China","Unitary state","An exception: huge, but power is in the central government."],
+  ["A country where one set of laws applies everywhere and the capital makes almost all decisions","Unitary state","Power is in the central government."],
+  ["A country where states can make their own laws on schools and driving","Federal state","Power is divided between levels."],
+ ]},
+ imp:{name:"Imperialism, colonialism, or neocolonialism",opts:["Imperialism","Colonialism","Neocolonialism"],items:[
+  ["British settlers build towns and govern the 13 American colonies","Colonialism","Settlers moved in and ruled directly."],
+  ["European powers carve China into spheres of influence for trade, without settling it","Imperialism","Power and control without large settlement."],
+  ["A rich country controls a former colony’s economy through loans and big companies","Neocolonialism","Control through money instead of direct rule."],
+  ["Spain sends settlers to Mexico and rules it from Madrid","Colonialism","Settling and directly ruling a territory."],
+  ["A former colony must follow a wealthy lender’s rules to keep getting loans","Neocolonialism","Economic pressure instead of direct rule."],
+ ]},
+ dev:{name:"Devolutionary factor",opts:["Physical geography","Ethnic separatism","Economic","Terrorism","Irredentism"],items:[
+  ["Indonesia’s thousands of islands make it hard to govern from one capital","Physical geography","Distance and water separate regions."],
+  ["Scotland wants more control because of North Sea oil money","Economic","Natural resources fuel the push for devolution."],
+  ["Wealthy Catalonia feels it pays more taxes to Spain than it gets back","Economic","Uneven development fuels separatism."],
+  ["Chechens fight for independence from Russia","Ethnic separatism","An ethnic group wants its own state."],
+  ["The Basque group ETA wanted independence from Spain","Ethnic separatism","An ethnic group pushing for independence."],
+  ["Russia annexes Crimea, saying it is protecting Russian speakers there","Irredentism","Claiming land where people of the same culture live."],
+  ["Al-Qaeda attacks civilians on 9/11 to push its political goals","Terrorism","Violence and fear for political goals."],
+  ["Mountains cut off one region from the capital, so it develops its own identity","Physical geography","Physical barriers create disconnection."],
+ ]},
+ force:{name:"Centrifugal or centripetal",opts:["Centrifugal","Centripetal"],items:[
+  ["A national holiday that everyone celebrates","Centripetal","It brings people together."],
+  ["Poor roads leave one region cut off from the capital","Centrifugal","Poor transportation divides regions."],
+  ["Laws that discriminate against one ethnic group","Centrifugal","Discrimination divides citizens."],
+  ["A shared religion across most of the country","Centripetal","A common identity unites people."],
+  ["Most of the wealth stays in one region","Centrifugal","Uneven wealth creates tension."],
+  ["New highways and trains connect every region","Centripetal","Good infrastructure unites a country."],
+  ["Belgium’s language divide between Flemish and Walloons","Centrifugal","Language differences divide people."],
+  ["A strong sense of national pride (nationalism)","Centripetal","Loyalty to the whole country unites people."],
+  ["Many people in Quebec feel more loyal to Quebec than to Canada (regionalism)","Centrifugal","Regional loyalty pulls away from the state."],
+  ["Kurdish ethnonationalism inside Turkey","Centrifugal","Ethnic loyalty pulls away from the state."],
+  ["Heavy pollution in one area that the government ignores","Centrifugal","Your notes list pollution as dividing citizens."],
+ ]},
+ org:{name:"Supranational organization",opts:ORGS.map(o=>o[0]),items:ORGS.map(o=>[o[1],o[0],`${o[0]} (founded ${o[2]}).`])},
+};
+
+/* ---------- name the example (typed) ---------- */
+// [prompt, shown answer, accepted aliases, category]
+const NAMES=[
+ ["The Kurds: a nation of about 30 million with no country of its own","Stateless nation",["stateless nation","stateless"],"st"],
+ ["Japan or Iceland: one nation, one state","Nation-state",["nation state","nation-state"],"st"],
+ ["Canada, Belgium, Nigeria: one state, several nations","Multinational state",["multinational state","multinational"],"st"],
+ ["Koreans in both North and South Korea","Multistate nation",["multistate nation","multi state nation","multistate"],"st"],
+ ["Åland governs itself but belongs to Finland","Autonomous region",["autonomous region","autonomous"],"st"],
+ ["Native American reservations","Semi-autonomous region",["semi autonomous region","semiautonomous","semi autonomous","autonomous region"],"st"],
+ ["Taiwan runs its own government, but China claims it. The fight is over this key trait of a state.","Sovereignty",["sovereignty"],"st"],
+ ["Lesotho, completely surrounded by South Africa","Enclave",["enclave","political enclave"],"bd"],
+ ["Kaliningrad, a piece of Russia between Poland and Lithuania","Exclave",["exclave"],"bd"],
+ ["Alaska, separated from the rest of the U.S. by Canada","Exclave",["exclave"],"bd"],
+ ["Bolivia and Switzerland have no coastline","Landlocked state",["landlocked","landlocked state","landlocked country"],"bd"],
+ ["Pieces of the Berlin Wall still standing today","Relic boundary",["relic","relic boundary"],"bd"],
+ ["African borders from the Berlin Conference","Superimposed boundary",["superimposed","superimposed boundary"],"bd"],
+ ["India and Pakistan split along religious lines in 1947","Consequent boundary",["consequent","consequent boundary","ethnographic","ethnographic boundary","cultural boundary","subsequent"],"bd"],
+ ["The straight borders of Colorado and Wyoming","Geometric boundary",["geometric","geometric boundary"],"bd"],
+ ["The Korean DMZ","Militarized boundary",["militarized","militarized boundary"],"bd"],
+ ["Driving between EU countries with no border stop","Open boundary",["open","open boundary"],"bd"],
+ ["India and Pakistan both claim Kashmir","Locational (territorial) dispute",["locational","locational dispute","territorial","territorial dispute"],"bd"],
+ ["Iraq accused Kuwait of stealing oil from a field under their border","Allocational (resource) dispute",["allocational","allocational dispute","resource dispute","resource"],"bd"],
+ ["Several countries fight over oil and fishing in the South China Sea","Allocational (resource) dispute",["allocational","allocational dispute","resource","resource dispute","locational","territorial"],"bd"],
+ ["Russia annexes Crimea, claiming to protect Russian speakers","Irredentism (annexation)",["irredentism","annexation"],"bd"],
+ ["The Strait of Hormuz, where about a fifth of the world’s oil passes","Choke point",["choke point","chokepoint"],"pp"],
+ ["The Panama Canal","Choke point",["choke point","chokepoint"],"pp"],
+ ["Eastern Europe, caught between Western Europe and Russia","Shatterbelt",["shatterbelt","shatter belt"],"pp"],
+ ["Rwanda, 1994: about 800,000 Tutsi killed in about 100 days","Genocide",["genocide"],"pp"],
+ ["Bosnia in the 1990s: groups forced out of their towns by violence","Ethnic cleansing",["ethnic cleansing"],"pp"],
+ ["The Korean and Vietnam Wars during the Cold War","Proxy war",["proxy war","proxy wars"],"pp"],
+ ["Poland and Hungary under Soviet control","Satellite states",["satellite state","satellite states","puppet state"],"pp"],
+ ["Most African colonies gaining independence in the 1950s–60s","Decolonization",["decolonization","independence movement"],"pp"],
+ ["Czechoslovakia peacefully splitting in 1993","Velvet divorce",["velvet divorce","devolution"],"pp"],
+ ["Yugoslavia breaking into several hostile countries","Balkanization",["balkanization","balkanisation"],"dv"],
+ ["Scotland getting its own parliament inside the UK","Devolution",["devolution"],"dv"],
+ ["The Basque group ETA fighting for independence from Spain","Ethnic separatism",["ethnic separatism","separatism"],"dv"],
+ ["Many people in Quebec feeling more Québécois than Canadian","Regionalism / subnationalism",["regionalism","subnationalism"],"dv"],
+ ["The 9/11 attacks by al-Qaeda","Terrorism",["terrorism"],"dv"],
+ ["Somalia, where the government can’t control much of the country","Failed state",["failed state"],"dv"],
+ ["The EU, NATO, and the UN","Supranationalism",["supranationalism","supranational","supranational organizations"],"dv"],
+ ["A national holiday and good highways","Centripetal forces",["centripetal","centripetal force","centripetal forces"],"dv"],
+ ["Discrimination and poor transportation","Centrifugal forces",["centrifugal","centrifugal force","centrifugal forces"],"dv"],
+ ["The United States and Germany share power between national and state governments","Federal state",["federal","federal state","federalism"],"gv"],
+ ["France and Japan keep most power in the national government","Unitary state",["unitary","unitary state"],"gv"],
+ ["Texas gains two House seats after the census","Reapportionment",["reapportionment"],"gv"],
+ ["A state redraws its district lines so each has the same population","Redistricting",["redistricting"],"gv"],
+ ["One party’s voters are crammed into a single district","Packing",["packing"],"gv"],
+ ["One party’s voters are spread across many districts so they lose everywhere","Cracking",["cracking"],"gv"],
+ ["The 1993 Supreme Court case about districts drawn based on race","Shaw v. Reno",["shaw v reno","shaw vs reno"],"gv"],
+ ["How many nautical miles is the territorial sea?","12",["12","twelve","12 nm","12 nautical miles"],"sea"],
+ ["How many nautical miles is the contiguous zone?","24",["24","twenty four","24 nm","24 nautical miles"],"sea"],
+ ["How many nautical miles is the exclusive economic zone?","200",["200","two hundred","200 nm","200 nautical miles"],"sea"],
+ ["What is ocean beyond 200 nautical miles called?","High seas",["high seas","international waters"],"sea"],
+ ["One nautical mile is about how many land miles?","1.15",["1.15","1 15","115"],"sea"],
+ ["What do you call the sea zone where a country has full sovereignty?","Territorial sea",["territorial sea","territorial waters"],"sea"],
+ ["What UN treaty sets these sea zones? (acronym)","UNCLOS",["unclos","law of the sea"],"sea"],
+];
+
+/* ---------- study sheet ---------- */
+function plansHTML(){const plans=[
+  ["Fair: purple 3, gold 2 (matches 60/40)",["PPPPP","PPPPP","PPPPP","GGGGG","GGGGG"]],
+  ["Gold cracked: purple wins all 5",["PPPGG","PPPGG","PPPGG","PPPGG","PPPGG"]],
+  ["Purple packed: gold wins 3 with only 40% of votes",["PPPPP","PPPPG","GGGPP","GGGPP","GGGPP"]]];
+  return `<div class="plans">${plans.map(([cap,ds])=>`<div class="plan"><div class="ds">${ds.map(d=>{const w=[...d].filter(c=>c==='P').length>=3?'P':'G';return `<div class="d ${w}">${[...d].map(c=>`<span class="dot ${c}"></span>`).join('')}</div>`;}).join('')}</div><p>${cap}</p></div>`).join('')}</div>`;}
+const SEA_ROWS=[["Territorial sea","0–12 nm","Full sovereignty, like on land",6,.85],["Contiguous zone","12–24 nm","Customs, immigration, sanitation, pollution laws",12,.6],["Exclusive economic zone","24–200 nm","Only that state fishes, drills, and mines",100,.35],["High seas","Beyond 200 nm","Open to every state",100,.12]];
+const SEA_SVG=`<div class="sea">${SEA_ROWS.map(([n,r,w,pct,o],i)=>`<div class="zr"><div class="zb"><span style="width:${pct}%;background:var(--accent);opacity:${o};${i===3?'background:var(--line);opacity:1;':''}"></span></div><div><b>${n}</b> <span class="zn">${r}</span><br><span class="zw">${w}</span></div></div>`).join('')}<p class="tip">Bars show distance out from the baseline (the coast at low tide).</p></div>`;
+const GROUPS=[["States, nations & sovereignty (4.1)","st"],["Political processes & power (4.2–4.3)","pp"],["Boundaries & the Law of the Sea (4.4–4.5)","bd"],["Elections & forms of government (4.6–4.7)","gv"],["Devolution, sovereignty challenges & forces (4.8–4.10)","dv"]];
+$('#sheet-body').innerHTML=`<div class="box" style="background:var(--warm-soft)"><b style="color:var(--warm)">Fixed from your notes</b><ul>
+<li><b>Berlin Conference (1884–85):</b> European powers divided Africa into <b>colonies</b>. It didn’t set up puppet states. Its borders are the classic <b>superimposed boundaries</b>.</li>
+<li>The term is <b>self-determination</b>, not “self-determinism”: a nation’s right to govern itself.</li>
+<li><b>Exclaves:</b> Alaska works because Canada is in between. <b>Hawaii doesn’t</b>, since only ocean separates it. The textbook example is <b>Kaliningrad</b> (Russia).</li>
+<li><b>“Ethnography”</b> should be <b>ethnographic boundary</b>: another name for a consequent (cultural) boundary. Ethnography itself is the study of cultures.</li>
+<li><b>Antecedent</b> is about <i>timing</i> (drawn before people settled), not shape. Straight lines are <b>geometric</b>. The U.S.–Canada 49th parallel happens to be both.</li>
+<li><b>Law of the Sea</b> zones are measured from the <b>baseline</b> (the coast at low tide), not from a “farthest point.”</li>
+<li><b>Global trade:</b> the UN (1945) helped, but trade got easier mainly through <b>GATT</b> (1947), which became the <b>WTO</b> in 1995.</li>
+<li><b>Rwanda (1994):</b> after the Hutu president’s plane was shot down, Hutu extremists carried out a <b>planned</b> genocide, killing about 800,000 Tutsi and moderate Hutu in about 100 days. It was organized ahead of time, not just revenge.</li>
+<li><b>Autonomous regions</b> have lots of self-rule, but the state <b>keeps sovereignty</b> (Åland still belongs to Finland).</li>
+<li><b>Annexation</b> is a state formally adding <b>territory</b> to itself (like Crimea in 2014), not usually a whole country joining another.</li>
+<li><b>Nationalism:</b> your 4.2 notes call it centripetal and your 4.10 notes define it as loyalty to a country. Both fit: loyalty to the <b>whole country</b> unites. When a nation <b>inside</b> a state wants its own state, that’s <b>ethnonationalism</b>, which divides.</li>
+<li>Your 12/13 page 2 is labeled 4.2, but it continues <b>4.7</b> (unitary traits).</li>
+</ul></div>
+<div class="box" style="background:var(--accent-soft)"><b style="color:var(--accent)">Added for Unit 4 (not in your notes)</b><ul>
+<li><b>Subsequent boundary</b> (drawn after settlement). Consequent boundaries are one kind of subsequent boundary.</li>
+<li>Most AP sources call your “physical consequent” boundaries <b>physical (natural) boundaries</b>.</li>
+<li><b>Median-line principle</b> for overlapping sea zones.</li>
+<li><b>Militarized boundary:</b> the textbook example is the <b>Korean DMZ</b>.</li>
+<li><b>Proxy war</b>, <b>independence movements</b>, <b>failed state</b>, <b>uneven development</b>.</li>
+<li><b>Reapportionment</b> divides the <b>435</b> House seats; the U.S. census happens every <b>10</b> years.</li>
+<li><b>Majority-minority district</b>, the <b>Voting Rights Act</b> (1965), and <b>Shaw v. Reno</b> (1993).</li>
+<li>Founding years and members for each supranational organization.</li>
+</ul></div>`+
+GROUPS.map(([h,g])=>`<h4>${h}</h4>`+TERMS.filter(x=>x.g===g).map(x=>`<div class="def"><b>${esc(x.t)}</b><span>${esc(x.d)}</span></div>`).join('')+
+ (g==='bd'?`<h4>Law of the Sea (UNCLOS)</h4><div class="fig">${SEA_SVG}</div><p class="tip">1 nautical mile ≈ 1.15 land miles. The South China Sea is tense because countries’ claims overlap.</p>`:'')+
+ (g==='gv'?`<h4>Gerrymandering: same 25 voters, 15 purple and 10 gold, three ways</h4>${plansHTML()}<p class="tip">Each box is a district; its border shows who wins it.</p>`:'')).join('')+
+`<h4>Supranational organizations</h4>${ORGS.map(o=>`<div class="def"><b>${esc(o[0])}</b><span>${esc(o[1])}. Founded ${o[2]}.</span></div>`).join('')}
+<h4>Unitary vs. federal</h4><div class="def"><b>Unitary traits</b><span>Power in the central government, one set of clear laws, cheaper to run, works best with few cultural differences. Can overlook minorities; power and benefits stay at the core. Examples: France, Japan, China (exception: huge but unitary).</span></div><div class="def"><b>Federal traits</b><span>Central, state/provincial, and local levels share power. Fits big, diverse countries and represents groups at each scale. Laws can contradict and agreement is slower. Examples: U.S., Germany, India, Brazil, Belgium (exception: small but federal).</span></div>
+<h4>Devolutionary factors</h4><div class="def"><b>Physical</b><span>Islands, mountains, or distance cut regions off (Indonesia).</span></div><div class="def"><b>Ethnic</b><span>Ethnic separatism, ethnic cleansing (Chechnya, Basques, Yugoslavia).</span></div><div class="def"><b>Economic & social</b><span>Uneven wealth or resources (Scotland’s oil, Catalonia).</span></div><div class="def"><b>Terrorism</b><span>Violence for political goals (al-Qaeda, 9/11).</span></div><div class="def"><b>Irredentism</b><span>Claiming land where your culture group lives (Crimea).</span></div>`;
+
+/* ---------- generic multiple-choice engine ---------- */
+function makeEngine(id,gen){
+  const E={queue:[],cur:null,state:'ask',right:0,total:0,picked:null};
+  const next=re=>{if(re&&E.cur)E.queue.splice(Math.min(3,E.queue.length),0,{...E.cur,retry:true});if(!E.queue.length)E.queue=gen();E.cur=E.queue.shift();E.state='ask';E.picked=null;render();};
+  function finish(ok){E.total++;if(ok)E.right++;score(ok);if(E.cur.key)bump(E.cur.key,ok?-1:1);E.state=ok?'right':'wrong';E.miss=!ok;render();}
+  function render(){const q=E.cur,el=$('#'+id+'-card'),st=E.state;$('#'+id+'-count').textContent=`${E.right} / ${E.total} correct`;
+    const fb=st==='ask'?'':`<div class="fb ${st==='right'?'ok':'no'}"><strong>${st==='right'?'Correct.':'Not quite. This one comes back in a few questions.'}</strong>${st!=='right'?`<p class="answer">${esc(q.answer)}</p>`:''}${q.why?`<p>${q.why}</p>`:''}</div>`;
+    el.innerHTML=`<div class="card"><p class="label">${esc(q.label)}${q.retry?' · try again':''}</p><div class="prompt">${q.prompt}</div>
+      <div class="mc">${q.choices.map((c,i)=>{let cls='';if(st!=='ask')cls=c===q.answer?'ok':c===E.picked?'no':'dim';return `<button class="opt ${cls}" data-i="${i}" ${st!=='ask'?'disabled':''}><span class="k">${i+1}</span><span>${esc(c)}</span></button>`;}).join('')}</div>
+      ${fb}<div class="row">${st==='ask'?`<span class="kbd">Press 1–${q.choices.length}</span>`:`<button class="btn primary" id="${id}-next">Next</button><span class="kbd">Enter</span>`}</div></div>`;
+    if(st==='ask')el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{E.picked=q.choices[+b.dataset.i];finish(E.picked===q.answer);});
+    else{const b=$('#'+id+'-next');b.onclick=()=>next(E.miss);b.focus();}}
+  return{start(){E.right=0;E.total=0;E.queue=gen();next();},key(e){const q=E.cur;if(q&&E.state==='ask'&&/^[1-9]$/.test(e.key)){const b=document.querySelector(`#${id}-card .opt[data-i="${+e.key-1}"]`);if(b)b.click();}}};
+}
+
+/* ---------- MULTIPLE CHOICE ---------- */
+function mcDef(pool){const x=pick(pool);const wrong=shuffle(TERMS.filter(y=>y!==x&&y.g===x.g)).slice(0,3).map(y=>y.t);return{label:'Definition',prompt:esc(x.d),choices:shuffle([x.t,...wrong]),answer:x.t,key:x.t};}
+function mcCls(keys){const k=pick(keys),c=CLS[k],[s,a,w]=pick(c.items);const choices=c.opts.length<=4?[...c.opts]:shuffle([a,...shuffle(c.opts.filter(o=>o!==a)).slice(0,3)]);
+  return{label:c.name,prompt:esc(s),choices,answer:a,why:esc(w)};}
+const CONCEPTS=[
+ ["Which four things does a place need to count as a state?","Defined territory, permanent population, sovereignty, recognition by other states",["A shared language, religion, flag, and army","An army, a capital, a king, and a coastline","Elections, a constitution, a currency, and a census"],"st"],
+ ["What is the main difference between a nation and a state?","A nation is a cultural group; a state is a political unit with sovereignty",["They mean the same thing","A nation is bigger than a state","A state is a cultural group; a nation is a political unit"],"st"],
+ ["Why are the Kurds often called the largest stateless nation?","They are a large nation spread across several states with no country of their own",["They have no shared culture","They live in only one country","They chose not to have a government"],"st"],
+ ["Why is Taiwan a common example in sovereignty debates?","It governs itself, but China claims it and many states don’t officially recognize it",["It is a colony of Japan","It is an exclave of the U.S.","It is a landlocked state"],"st"],
+ ["What did the Berlin Conference (1884–85) do?","Divided Africa into European colonies, ignoring ethnic groups",["Ended the Cold War","Created the United Nations","Split Germany into East and West"],"pp"],
+ ["Why do many African countries face ethnic conflict today?","Superimposed boundaries from colonial powers split some groups and forced rivals together",["They have too few ethnic groups","Their borders follow mountain ranges","They were never colonized"],"pp"],
+ ["How did new communication technology affect independence movements?","It helped ideas and organizing spread quickly, speeding up decolonization",["It stopped independence movements","It only helped colonial powers","It had no effect"],"pp"],
+ ["During the Cold War, how did the U.S. and USSR mostly fight?","Through proxy wars in Asia, Africa, and Latin America",["In direct battles in Europe","Only through trade","They never had any conflict"],"pp"],
+ ["Why are choke points important in geopolitics?","Blocking one can cut off trade and raise prices worldwide",["They are where most people live","They are always landlocked","They mark relic boundaries"],"pp"],
+ ["Why is the South China Sea a geopolitical hot spot?","Several countries claim overlapping waters with oil, gas, and fish",["It is a landlocked lake","It has no natural resources","It is part of the high seas only"],"pp"],
+ ["Which is an example of neocolonialism?","A rich country controlling a poorer country’s economy through debt and companies",["Settlers moving to a new colony","A country declaring independence","Two countries signing a peace treaty"],"pp"],
+ ["How did the breakup of Czechoslovakia differ from Yugoslavia?","Czechoslovakia split peacefully; Yugoslavia broke up violently with ethnic cleansing",["Both were peaceful","Both were violent","Yugoslavia split peacefully; Czechoslovakia was violent"],"pp"],
+ ["Which boundary type is about WHEN it was drawn, before settlement?","Antecedent",["Geometric","Relic","Superimposed"],"bd"],
+ ["What makes a boundary superimposed?","An outside power drew it without regard for the people living there",["It follows a river","It was drawn before settlement","It is no longer used"],"bd"],
+ ["Put the stages of forming a boundary in order.","Defined → delimited → demarcated → administered",["Delimited → defined → demarcated → administered","Demarcated → defined → delimited → administered","Administered → demarcated → delimited → defined"],"bd"],
+ ["Under UNCLOS, a country has exclusive rights to fish and drill out to…","200 nautical miles",["12 nautical miles","24 nautical miles","500 nautical miles"],"bd"],
+ ["Under UNCLOS, full sovereignty extends to…","12 nautical miles",["24 nautical miles","200 nautical miles","3 nautical miles"],"bd"],
+ ["The contiguous zone (to 24 nm) lets a state enforce…","customs, immigration, sanitation, and pollution laws",["full sovereignty like on land","nothing; it is open sea","only fishing rights"],"bd"],
+ ["Why isn’t Hawaii usually called an exclave?","Only ocean separates it from the mainland, not another country",["It is a state","It is an enclave","It is landlocked"],"bd"],
+ ["Why is being landlocked a disadvantage?","The state relies on neighbors to reach ports for trade",["It can’t have a government","It can’t join the UN","It has no boundaries"],"bd"],
+ ["What happens after each U.S. census?","House seats are reapportioned among states, and states redraw districts",["The president is reelected","State borders are redrawn","The number of states changes"],"gv"],
+ ["Why is gerrymandering a problem?","It lets mapmakers choose voters, so results may not match how people voted",["It makes districts equal","It increases voter turnout","It is required by the Constitution"],"gv"],
+ ["Which country is an exception to “big countries tend to be federal”?","China",["United States","India","Brazil"],"gv"],
+ ["Which country is an exception to “small countries tend to be unitary”?","Belgium",["France","Japan","Iceland"],"gv"],
+ ["Which is a disadvantage of a federal system?","Laws can contradict between levels and decisions are slower",["Minorities have no representation","It only works in tiny countries","It has only one set of laws"],"gv"],
+ ["Which is a disadvantage of a unitary system?","It can overlook minorities, with power and benefits concentrated at the core",["Laws contradict each other","It is expensive to run","Decisions are too slow"],"gv"],
+ ["Why might a government use devolution?","To give regions more power so they don’t try to break away",["To take power away from regions","To annex new territory","To start a war"],"dv"],
+ ["Which is a centripetal force?","A shared national holiday",["Discrimination against a minority","Poor transportation","A language divide"],"dv"],
+ ["Which is a centrifugal force?","Uneven distribution of wealth between regions",["Strong nationalism","Good infrastructure","A shared religion"],"dv"],
+ ["How does supranationalism challenge state sovereignty?","Members give up some control (like trade or currency) to the organization",["It gives states more land","It ends all trade","It removes all boundaries everywhere"],"dv"],
+ ["Which organization is a military alliance for mutual defense?","NATO",["EU","ASEAN","USMCA"],"dv"],
+ ["Which organization uses a common market, and many members use the euro?","European Union (EU)",["NATO","United Nations (UN)","Arctic Council"],"dv"],
+ ["Balkanization is named after…","the breakup of countries in the Balkan Peninsula, like Yugoslavia",["a Roman emperor","the Baltic Sea","a Cold War treaty"],"dv"],
+ ["Which is an example of a failed state?","Somalia",["Japan","Switzerland","Canada"],"dv"],
+ ["How do natural resources lead to devolution?","A resource-rich region wants to keep more of its wealth",["They always unite a country","They make regions poorer","They have no political effect"],"dv"],
+];
+function mcConcept(g){const pool=g?CONCEPTS.filter(c=>c[3]===g):CONCEPTS;const [q,a,w]=pick(pool);return{label:'Concepts',prompt:esc(q),choices:shuffle([a,...w]),answer:a};}
+const MCF={mix:'Mixed',vocab:'Vocab',st:'States & nations',pp:'Power & history',bd:'Boundaries & sea',gv:'Elections & govt',dv:'Devolution & forces'};
+const CLSG={st:['st'],pp:['imp'],bd:['bt','bf','bdis','bfn','sea'],gv:['ger','gov'],dv:['dev','force','org']};
+const mcF=filterChips('mc-filter',MCF,'mcF',()=>MC.start());
+const MC=makeEngine('mc',()=>{const f=mcF(),out=[];for(let i=0;i<10;i++){const r=Math.random();let q;
+  if(f==='vocab')q=mcDef(TERMS);
+  else if(f==='mix')q=[()=>mcDef(TERMS),()=>mcCls(Object.keys(CLS)),()=>mcConcept()][Math.floor(r*3)]();
+  else q=r<.35?mcDef(TERMS.filter(x=>x.g===f)):r<.7?mcCls(CLSG[f]):mcConcept(f);
+  out.push(q);}return out;});
+
+/* ---------- CLASSIFY IT ---------- */
+const CLF={all:'Mixed',...Object.fromEntries(Object.entries(CLS).map(([k,c])=>[k,c.name]))};
+const clsF=filterChips('cls-filter',CLF,'clsF',()=>CL.start());
+const CL=makeEngine('cls',()=>{const f=clsF();const keys=f==='all'?Object.keys(CLS):[f];const out=[];
+  keys.forEach(k=>CLS[k].items.forEach(([s,a,w])=>out.push({label:CLS[k].name,prompt:esc(s),choices:[...CLS[k].opts],answer:a,why:esc(w)})));
+  return shuffle(out).slice(0,f==='all'?16:out.length);});
+
+/* ---------- VOCAB ---------- */
+const VF={all:'All terms',st:'States & nations',pp:'Power & history',bd:'Boundaries & sea',gv:'Elections & govt',dv:'Devolution & forces',weak:'My weak ones'};
+const vF=filterChips('vocab-filter',VF,'vocabF',()=>buildVocab());
+const vD=filterChips('vocab-dir',{d2t:'Definition → term',t2d:'Term → definition'},'vocabD',()=>{V.state='ask';renderVocab();});
+const V={queue:[],cur:null,total:0,first:0,missed:new Set(),state:'ask',miss:false,requeue:false,typed:'',note:''};
+function buildVocab(only){let list=only?only.map(t=>byT[t]):TERMS.filter(x=>vF()==='all'||vF()==='weak'||x.g===vF());V.note='';
+  if(!only&&vF()==='weak'){const m=missMap();const w=list.filter(x=>(m[x.t]||0)>0);if(w.length)list=w;else V.note='No weak terms yet. Anything you miss anywhere in the app shows up here.';}
+  V.queue=shuffle(list.map(x=>x.t));V.total=V.queue.length;V.first=0;V.missed=new Set();V.cur=null;nextVocab();}
+function nextVocab(){if(V.requeue&&V.cur)V.queue.splice(Math.min(3,V.queue.length),0,V.cur);V.requeue=false;V.cur=V.queue.length?V.queue.shift():null;V.state='ask';V.miss=false;V.typed='';renderVocab();}
+function vMiss(){if(!V.miss){V.miss=true;V.missed.add(V.cur);bump(V.cur,1);score(false);}V.requeue=true;}
+function vRight(){if(!V.miss){V.first++;score(true);bump(V.cur,-1);}}
+function renderVocab(){const el=$('#vocab-card');
+  if(!V.cur){const pct=V.total?Math.round(V.first/V.total*100):0,ms=[...V.missed];
+    el.innerHTML=`<div class="card"><p class="label">Deck cleared</p><p class="big">${pct}%</p><p class="tip">${V.first} of ${V.total} recalled on the first try.</p>${ms.length?`<div class="missed">${ms.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}<div class="row">${ms.length?`<button class="btn primary" id="v-redo">Drill these ${ms.length} again</button>`:''}<button class="btn" id="v-again">Start over</button></div></div>`;
+    if(ms.length)$('#v-redo').onclick=()=>buildVocab(ms);$('#v-again').onclick=()=>buildVocab();return;}
+  const x=byT[V.cur],head=`<div class="row" style="justify-content:space-between"><p class="label">${vD()==='d2t'?'Definition':'Term'}</p><span class="count">${V.queue.length+1} left · ${V.first} first try</span></div>${V.note?`<p class="tip">${esc(V.note)}</p>`:''}`;
+  if(vD()==='d2t'){const st=V.state;let fb='',act='';
+    if(st==='ask')act='<button class="btn primary" id="v-check">Check</button><button class="btn ghost" id="v-idk">I don’t know</button><span class="kbd">Enter</span>';
+    else{fb=st==='right'?`<div class="fb ok"><strong>Got it.</strong><p class="answer">${esc(x.t)}</p></div>`:`<div class="fb no"><strong>${st==='reveal'?'Here’s the answer.':'Not quite.'} It comes back in a few cards.</strong><p class="answer">${esc(x.t)}</p></div>`;
+      act=`<button class="btn primary" id="v-next">Next card</button>${st==='wrong'?'<button class="btn ghost" id="v-ov">I had it right</button>':''}<span class="kbd">Enter</span>`;}
+    el.innerHTML=`<div class="card">${head}<p class="prompt">${esc(x.d.replace(new RegExp(x.t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),'____'))}</p><label for="v-in" style="position:absolute;left:-9999px">Your answer</label><input type="text" id="v-in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type the term" ${st!=='ask'?'readonly':''} value="${esc(V.typed)}">${fb}<div class="row">${act}</div></div>`;
+    const inp=$('#v-in');const check=()=>{if(!inp.value.trim()){inp.focus();return;}V.typed=inp.value;if(matches(inp.value,x.a)){vRight();V.state='right';}else{vMiss();V.state='wrong';}renderVocab();};
+    if(st==='ask'){inp.focus();inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();check();}};$('#v-check').onclick=check;$('#v-idk').onclick=()=>{vMiss();V.state='reveal';renderVocab();};}
+    else{inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();nextVocab();}};$('#v-next').onclick=nextVocab;$('#v-next').focus();
+      if($('#v-ov'))$('#v-ov').onclick=()=>{V.missed.delete(V.cur);bump(V.cur,-2);tally.right++;$('#tally').textContent=tally.right+' / '+tally.total;V.first++;V.requeue=false;V.state='right';renderVocab();};}
+  }else{const st=V.state;let body='';
+    if(st==='ask')body=`<textarea id="v-ta" placeholder="Explain it in your own words. Add an example if you can."></textarea><div class="row"><button class="btn primary" id="v-show">Show the definition</button><span class="kbd">Ctrl + Enter</span></div>`;
+    else if(st==='grade')body=`<div class="fb info"><strong>Definition</strong><p>${esc(x.d)}</p></div><p class="tip">Did you get the main idea?</p><div class="row"><button class="btn good" id="v-got">Got it</button><button class="btn bad" id="v-missed">Missed it</button></div>`;
+    else body=`<div class="fb ${V.miss?'no':'ok'}"><strong>${V.miss?'It comes back in a few cards.':'Nice.'}</strong><p>${esc(x.d)}</p></div><div class="row"><button class="btn primary" id="v-next">Next card</button></div>`;
+    el.innerHTML=`<div class="card">${head}<p class="prompt term">${esc(x.t)}</p>${body}</div>`;
+    if($('#v-ta')){const ta=$('#v-ta');ta.focus();ta.onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();V.state='grade';renderVocab();}};$('#v-show').onclick=()=>{V.state='grade';renderVocab();};}
+    if($('#v-got')){$('#v-got').onclick=()=>{vRight();V.state='done';renderVocab();};$('#v-missed').onclick=()=>{vMiss();V.state='done';renderVocab();};}
+    if($('#v-next')&&st==='done'){$('#v-next').onclick=nextVocab;$('#v-next').focus();}}}
+
+/* ---------- NAME THE EXAMPLE (typed) ---------- */
+const NMF={mix:'Mixed',st:'States & nations',pp:'Power & history',bd:'Boundaries',gv:'Elections & govt',dv:'Devolution & forces',sea:'Law of the Sea'};
+const nmF=filterChips('nm-filter',NMF,'nmF',()=>NM.start());
+const N={queue:[],cur:null,state:'ask',right:0,total:0,typed:''};
+const NM={start(){N.right=0;N.total=0;N.queue=nmGen();nextNM();}};
+function nmGen(){const f=nmF();return shuffle(NAMES.filter(n=>f==='mix'||n[3]===f)).slice(0,f==='mix'?15:50);}
+function nextNM(re){if(re&&N.cur)N.queue.splice(Math.min(3,N.queue.length),0,N.cur);if(!N.queue.length)N.queue=nmGen();N.cur=N.queue.shift();N.state='ask';N.typed='';renderNM();}
+function renderNM(){const [q,show,al,cat]=N.cur,el=$('#nm-card'),st=N.state;$('#nm-count').textContent=`${N.right} / ${N.total} correct`;
+  const fb=st==='ask'?'':`<div class="fb ${st==='right'?'ok':'no'}"><strong>${st==='right'?'Correct.':st==='reveal'?'Here’s the answer.':'Not quite. It comes back in a few.'}</strong><p class="answer">${esc(show)}</p>${byT[show]?`<p>${esc(byT[show].d)}</p>`:''}</div>`;
+  el.innerHTML=`<div class="card"><p class="label">${cat==='sea'?'Law of the Sea':'What concept does this show?'}</p><p class="prompt">${esc(q)}</p><label for="nm-in" style="position:absolute;left:-9999px">Your answer</label><input type="text" id="nm-in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type the term" ${st!=='ask'?'readonly':''} value="${esc(N.typed)}" class="${st==='right'?'ok':st==='ask'?'':'no'}">${fb}
+    <div class="row">${st==='ask'?'<button class="btn primary" id="nm-check">Check</button><button class="btn ghost" id="nm-idk">I don’t know</button>':`<button class="btn primary" id="nm-next">Next</button>${st==='wrong'?'<button class="btn ghost" id="nm-ov">I had it right</button>':''}`}<span class="kbd">Enter</span></div></div>`;
+  const inp=$('#nm-in');
+  const fin=ok=>{N.total++;if(ok)N.right++;score(ok);N.miss=!ok;};
+  const check=()=>{if(!inp.value.trim()){inp.focus();return;}N.typed=inp.value;const v=norm(inp.value);
+    const ok=matches(inp.value,al)||(cat!=='sea'&&al.some(a=>{const b=norm(a);return b.length>=5&&v.includes(b);}));fin(ok);N.state=ok?'right':'wrong';renderNM();};
+  if(st==='ask'){inp.focus();inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();check();}};$('#nm-check').onclick=check;$('#nm-idk').onclick=()=>{fin(false);N.state='reveal';renderNM();};}
+  else{inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();nextNM(N.miss);}};const b=$('#nm-next');b.onclick=()=>nextNM(N.miss);b.focus();
+    if($('#nm-ov'))$('#nm-ov').onclick=()=>{N.right++;tally.right++;$('#tally').textContent=tally.right+' / '+tally.total;N.miss=false;N.state='right';renderNM();};}}
+
+/* ---------- EXPLAIN IT ---------- */
+const EXP=[
+ {id:'nation',t:'Nation vs. state',q:'Explain the difference between a nation, a state, and a nation-state. Then give an example of a multinational state, a multistate nation, and a stateless nation.',pts:[
+  ['A nation is a group sharing culture (language, religion, ethnicity, history).',['culture','language','religion','ethnic','share']],
+  ['A state is a political unit with territory, population, sovereignty, and recognition.',['sovereign','territory','recogni','political','population']],
+  ['A nation-state is when one nation mostly matches one state (Japan, Iceland).',['japan','iceland','nation state','nation-state']],
+  ['Multinational state example (Canada, Belgium, Nigeria, UK).',['canada','belgium','nigeria','united kingdom','uk','russia']],
+  ['Multistate nation example (Koreans, Hungarians).',['korea','hungar','multistate']],
+  ['Stateless nation example (Kurds, Basques, Catalans).',['kurd','basque','catalan','stateless']]]},
+ {id:'btypes',t:'Boundary types',q:'Describe antecedent, consequent, superimposed, geometric, and relic boundaries, with an example of each.',pts:[
+  ['Antecedent: drawn before the area was settled (U.S.–Canada, Borneo).',['antecedent','before']],
+  ['Consequent: follows cultural differences (India–Pakistan).',['consequent','india','pakistan','ethnograph','cultural']],
+  ['Superimposed: forced by outside powers (Africa, Berlin Conference).',['superimposed','berlin conference','africa','outside']],
+  ['Geometric: straight lines (49th parallel, Colorado).',['geometric','straight','49','parallel','colorado']],
+  ['Relic: no longer used but still visible (Berlin Wall, Great Wall).',['relic','berlin wall','great wall']]]},
+ {id:'disputes',t:'Boundary disputes',q:'Explain the four types of boundary disputes and give an example of each.',pts:[
+  ['Definitional: disagreement over how to read the treaty or document.',['definitional','interpret','document','treaty','wording']],
+  ['Locational/territorial: both sides claim the same land (Kashmir, Falklands).',['locational','territorial','kashmir','falkland']],
+  ['Operational/functional: how the border should work (migration, smuggling).',['operational','functional','migra','smuggl','trade']],
+  ['Allocational/resource: fight over resources the border splits (oil, water, fish).',['allocational','resource','oil','water','fish']],
+  ['Gives a specific real example for at least one.',['kashmir','falkland','iraq','kuwait','south china sea','nile','mexico']]]},
+ {id:'sea',t:'Law of the Sea',q:'Explain the zones created by UNCLOS and why the South China Sea is a source of conflict.',pts:[
+  ['Territorial sea: 12 nm, full sovereignty.',['12','territorial']],
+  ['Contiguous zone: 24 nm, customs, immigration, sanitation laws.',['24','contiguous','customs','immigration']],
+  ['EEZ: 200 nm, exclusive rights to fish, drill, and mine.',['200','eez','exclusive economic']],
+  ['High seas beyond 200 nm are open to all.',['high seas','open','international waters']],
+  ['Zones are measured from the baseline / coast.',['baseline','coast','low tide']],
+  ['South China Sea: overlapping claims to islands, oil, gas, fish (allocational dispute).',['overlap','oil','gas','fish','island','allocational','resource']]]},
+ {id:'gerry',t:'Gerrymandering',q:'Explain how the census leads to reapportionment and redistricting, and how gerrymandering can change election results.',pts:[
+  ['The census counts the population every 10 years.',['census','10','ten','count']],
+  ['Reapportionment re-divides the 435 House seats among states by population.',['reapportion','435','seats']],
+  ['Redistricting redraws district lines so each has equal population.',['redistrict','redraw','equal']],
+  ['Gerrymandering redraws lines to favor one party or group.',['gerrymander','favor','advantage','party']],
+  ['Cracking spreads a group out so it’s a minority everywhere.',['crack','spread','split']],
+  ['Packing crams a group into a few districts.',['pack','cram','concentrat']],
+  ['Effect: seats won may not match the share of votes.',['seats','not match','minority of votes','outcome','result','unfair']]]},
+ {id:'gov',t:'Unitary vs. federal',q:'Compare unitary and federal states. Include advantages, disadvantages, and examples (including exceptions).',pts:[
+  ['Unitary: power concentrated in the central government.',['unitary','central','national government']],
+  ['Unitary pros: one clear set of laws, cheaper, works with few cultural differences.',['cheap','one set','clear','efficient','few cultural']],
+  ['Unitary cons: can overlook minorities; power at the core.',['minorit','overlook','core','ignore']],
+  ['Federal: power shared among national, state/provincial, local levels.',['federal','shared','state','provinc','local']],
+  ['Federal pros: represents diverse groups; fits large countries.',['divers','represent','large','ethnic']],
+  ['Federal cons: laws can contradict, slower decisions.',['contradict','slow','consensus']],
+  ['Examples and exceptions (China unitary, Belgium federal).',['china','belgium','france','japan','united states','germany','india']]]},
+ {id:'devo',t:'Devolution',q:'Define devolution and explain the factors that can cause it, with examples.',pts:[
+  ['Devolution moves power from the central government to regions.',['devolution','transfer','regional','region']],
+  ['Physical geography (islands, mountains) can cut regions off.',['physical','island','mountain','indonesia','distance']],
+  ['Ethnic separatism (Basques, Chechens, Kurds, Catalans).',['ethnic','separat','basque','chechn','kurd','catalan']],
+  ['Economic factors: uneven wealth or resources (Scotland’s oil, Catalonia).',['economic','wealth','oil','scotland','resource','uneven']],
+  ['Terrorism or irredentism.',['terror','irredent','crimea']],
+  ['Results: autonomy, Balkanization, or peaceful splits (Velvet Divorce).',['balkan','yugoslavia','velvet','czech','autonom','independence']]]},
+ {id:'supra',t:'Supranationalism',q:'Explain supranationalism, give three examples, and explain how it challenges state sovereignty.',pts:[
+  ['Supranationalism: countries join an organization for shared benefits.',['supranational','organization','member','cooperat']],
+  ['Example: EU (economic and political integration).',['eu','european union']],
+  ['Example: NATO (mutual defense).',['nato','defense','defence']],
+  ['Example: UN, USMCA, ASEAN, AU, or Arctic Council.',['un ','united nations','usmca','asean','african union','arctic']],
+  ['Challenge: members give up some sovereignty (laws, currency, trade).',['give up','sovereign','currency','euro','control']],
+  ['Can create tension or exits (like Brexit).',['brexit','leave','tension','exit']]]},
+ {id:'forces',t:'Centrifugal & centripetal',q:'Explain centrifugal and centripetal forces and give two examples of each. Explain how they connect to devolution.',pts:[
+  ['Centrifugal forces divide a state.',['centrifugal','divide','pull apart']],
+  ['Centrifugal examples: discrimination, poor transportation, uneven wealth, language divides, regionalism.',['discriminat','transport','wealth','language','regionalism','ethnonational','pollution']],
+  ['Centripetal forces unite a state.',['centripetal','unite','bring together']],
+  ['Centripetal examples: nationalism, infrastructure, national holiday, shared religion.',['nationalism','infrastructure','holiday','religion','national day']],
+  ['Strong centrifugal forces can lead to devolution or breakup.',['devolution','break','separat','independence','balkan']]]},
+ {id:'colonial',t:'Colonialism’s effects',q:'Explain how colonialism and the Berlin Conference shaped political boundaries in Africa and why that still causes conflict.',pts:[
+  ['European powers colonized Africa (imperialism/colonialism).',['colon','imperial','europe']],
+  ['The Berlin Conference (1884–85) divided Africa.',['berlin','1884','1885']],
+  ['Borders were superimposed, ignoring ethnic groups.',['superimposed','ignor','ethnic','tribe']],
+  ['Some groups were split; rival groups were forced together.',['split','divid','rival','together']],
+  ['Decolonization kept these borders after independence.',['decolon','independence','kept']],
+  ['Result: civil wars, ethnic conflict, genocide (Rwanda, Nigeria).',['civil war','conflict','genocide','rwanda','nigeria','sudan']]]},
+];
+let expCur=store.get('exp',EXP[0].id);if(!EXP.find(e=>e.id===expCur))expCur=EXP[0].id;
+const X={state:'write',text:'',checks:[],auto:[]};
+function renderExpChips(){const best=store.get('expBest',{});$('#exp-chips').innerHTML=EXP.map(e=>`<button class="chip" data-id="${e.id}" aria-pressed="${e.id===expCur}">${esc(e.t)}${best[e.id]!=null?` <span class="count">${best[e.id]}/${e.pts.length}</span>`:''}</button>`).join('');
+  document.querySelectorAll('#exp-chips .chip').forEach(c=>c.onclick=()=>{expCur=c.dataset.id;store.set('exp',expCur);X.state='write';X.text='';renderExpChips();renderExp();});}
+function renderExp(){const e=EXP.find(x=>x.id===expCur),el=$('#exp-card');
+  if(X.state==='write'){el.innerHTML=`<div class="card"><p class="label">Explain it · from memory</p><p class="prompt">${esc(e.q)}</p><label for="x-ta" style="position:absolute;left:-9999px">Your answer</label><textarea id="x-ta" style="min-height:180px" placeholder="Write it like an FRQ answer. Use the vocab and give specific examples."></textarea><div class="row"><button class="btn primary" id="x-check">Check my answer</button><span class="kbd">Ctrl + Enter</span></div></div>`;
+    const ta=$('#x-ta');ta.value=X.text;ta.focus();ta.oninput=()=>X.text=ta.value;ta.onkeydown=ev=>{if(ev.key==='Enter'&&(ev.ctrlKey||ev.metaKey)){ev.preventDefault();$('#x-check').click();}};
+    $('#x-check').onclick=()=>{if(!X.text.trim()){ta.focus();return;}const low=' '+X.text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ')+' ';X.checks=e.pts.map(p=>p[1].some(k=>low.includes(k)));X.auto=[...X.checks];X.state='check';renderExp();};
+  }else{const n=e.pts.length,got=X.checks.filter(Boolean).length;
+    el.innerHTML=`<div class="card"><p class="label">${esc(e.t)}</p><div class="row" style="gap:12px;align-items:baseline"><p class="big" id="x-score">${got}/${n}</p><p class="tip" style="flex:1;min-width:200px">Check off each point you covered. "Found" tags are a guess from keywords, so fix them if they’re wrong.</p></div>
+      <ul class="check">${e.pts.map((p,i)=>`<li><label class="${X.checks[i]?'on':''}"><input type="checkbox" data-i="${i}" ${X.checks[i]?'checked':''}><span>${esc(p[0])}</span>${X.auto[i]?'<span class="auto">found</span>':''}</label></li>`).join('')}</ul>
+      <div class="fb info"><strong>What you wrote</strong><p style="white-space:pre-wrap">${esc(X.text)}</p></div>
+      <div class="row"><button class="btn primary" id="x-save">Save score &amp; next</button><button class="btn" id="x-again">Try this one again</button></div></div>`;
+    el.querySelectorAll('ul.check input').forEach(cb=>cb.onchange=()=>{X.checks[+cb.dataset.i]=cb.checked;cb.parentElement.classList.toggle('on',cb.checked);$('#x-score').textContent=X.checks.filter(Boolean).length+'/'+n;});
+    $('#x-again').onclick=()=>{X.state='write';X.text='';renderExp();};
+    $('#x-save').onclick=()=>{const g=X.checks.filter(Boolean).length,best=store.get('expBest',{});best[e.id]=Math.max(best[e.id]||0,g);store.set('expBest',best);X.checks.forEach(score);
+      const i=EXP.indexOf(e);expCur=EXP[(i+1)%EXP.length].id;store.set('exp',expCur);X.state='write';X.text='';renderExpChips();renderExp();};}}
+
+/* ---------- tabs + boot ---------- */
+const TABS=['mc','vocab','cls','nm','exp'];
+function showTab(t){TABS.forEach(x=>{$('#pane-'+x).hidden=x!==t;$('#tab-'+x).setAttribute('aria-selected',x===t);});store.set('tab',t);
+  const f=document.querySelector('#pane-'+t+' input[type=text]:not([readonly]),#pane-'+t+' textarea');if(f)f.focus();}
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;if(!$('#pane-mc').hidden)MC.key(e);if(!$('#pane-cls').hidden)CL.key(e);});
+MC.start();CL.start();buildVocab();NM.start();renderExpChips();renderExp();
+const t0=store.get('tab','mc');showTab(TABS.includes(t0)?t0:'mc');
+window.__u4={TERMS,CLS,NAMES,CONCEPTS,matches,norm};
+}
+</script>
+</body></html>
